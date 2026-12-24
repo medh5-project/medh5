@@ -418,6 +418,7 @@ orders an unknown time; `order_by = "available"` admits it, as unknown).
 pip install "medh5[monai]"
 ```
 
+The extra installs PyTorch below 2.16: MONAI 1.6.2, the newest release, fails to import with 2.16.
 `medh5.monai.available()` says whether MONAI imports.
 
 ```python
