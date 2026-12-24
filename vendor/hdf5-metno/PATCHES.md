@@ -19,5 +19,9 @@ release that carries the fix (0.15.5 or later, which also requires a newer
    width is now checked before any member is read, and a width that is not 1, 2,
    4 or 8 bytes is refused with "Invalid size of integer datatype". This is the
    fix released in `hdf5-metno` 0.15.5, backported so the bundled HDF5 stays
-   2.2.0. `tests/format/test_readers.py` plants a wide-base enum and holds the
-   reader to an error rather than a crash.
+   2.2.0. Verified by reading a file that carries such an enum: it crashes an
+   unpatched reader and is refused with that error by the patched engine
+   (`medh5 validate` and `info`). There is no planted-defect unit test for it,
+   because h5py overruns its own fixed value buffer building such a datatype;
+   the advisory is dispositioned in `SECURITY.md` and passed over by
+   `cargo audit`.

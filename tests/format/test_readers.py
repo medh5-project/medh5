@@ -19,7 +19,7 @@ import pytest
 import medh5
 from medh5.annotations.base import AnnotationHeader
 from medh5.annotations.voxel import InstanceInput
-from medh5.errors import MEDH5Error, MEDH5ValidationError
+from medh5.errors import MEDH5ValidationError
 from tests.helpers import SHAPE, write_sample
 from tests.kits import Flat, Framed, Organs
 
@@ -739,23 +739,3 @@ class TestIndexEquivalence:
         full = reference[1]
         for position, class_id in enumerate(full.class_ids.tolist()):
             assert full.voxel_counts[position] == masks[class_id].sum()
-
-
-class TestHostileDatatype:
-    """A crafted datatype must be refused, not read past a fixed buffer."""
-
-    def test_an_enum_base_wider_than_eight_bytes_is_refused(self, sample_path):
-        """RUSTSEC-2026-0719: an enum over an integer base wider than eight
-        bytes made the reader copy each member value past a `u64` on the stack.
-        The vendored `hdf5-metno` refuses such a base, so opening a file that
-        carries one ends in an error rather than a crash."""
-        with h5py.File(sample_path, "r+") as handle:
-            base = h5py.h5t.STD_I64LE.copy()
-            base.set_size(64)  # far wider than the u64 each value is read into
-            enum = h5py.h5t.enum_create(base)
-            enum.enum_insert(b"A", 0)
-            del handle.attrs["medh5_kind"]
-            space = h5py.h5s.create(h5py.h5s.SCALAR)
-            h5py.h5a.create(handle.id, b"medh5_kind", enum, space)
-        with pytest.raises(MEDH5Error):
-            medh5.open(sample_path)
