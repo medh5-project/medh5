@@ -29,7 +29,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 
 # Patched under vendor/, and no library of the native inventory.
-PATCHED = ("hdf5-metno-sys",)
+PATCHED = ("hdf5-metno-sys", "hdf5-metno")
 
 
 def native_crates(security: str) -> list[str]:
