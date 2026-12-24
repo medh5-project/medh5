@@ -81,7 +81,9 @@ jobs:
       # vulnerable one does, since each is compiled into what the project
       # ships.  One that does not apply is passed over with `--ignore ID` here,
       # with the reason in SECURITY.md.
-      - run: cargo audit --deny warnings
+      # RUSTSEC-2026-0719 is patched in vendor/hdf5-metno (SECURITY.md); the
+      # copy keeps the crate version, which cargo audit keys on, so pass it over.
+      - run: cargo audit --deny warnings --ignore RUSTSEC-2026-0719
         if: steps.line.outputs.exists == 'true'
 
   pypi:

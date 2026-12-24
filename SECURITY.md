@@ -160,6 +160,7 @@ updated), update its row, then read every advisory against the new version.
 | Advisory | Library | Status | Reason |
 |---|---|---|---|
 | [CVE-2026-85091](#cve-2026-85091) | zlib 1.3.2 | not affected | the vulnerable code is not linked |
+| [RUSTSEC-2026-0719](#rustsec-2026-0719) | `hdf5-metno` 0.15.1 | patched | fixed in the vendored copy |
 
 ### CVE-2026-85091
 
@@ -195,3 +196,20 @@ this disposition in OpenVEX, which Trivy and Grype read with `--vex`.
 
 Once `libz-sys` ships a zlib that fixes it, bump the crate, and record the bump
 in the CHANGELOG.
+
+### RUSTSEC-2026-0719
+
+A stack buffer overflow in `hdf5-metno`'s `Datatype::to_descriptor` (CVSS 7.8).
+Reading an enum datatype copies each member value into a `u64`, and an enum over
+an integer base wider than 8 bytes, which a crafted file can declare, writes past
+it. It is reachable from any typed read, `Debug`, or fill-value query of such a
+datatype, so opening a file you did not write can trigger it.
+
+**Patched:** the workspace builds a copy of `hdf5-metno` 0.15.1 that checks the
+base width before reading any member and refuses a width other than 1, 2, 4 or 8
+bytes (`vendor/hdf5-metno`, PATCHES.md change 1 --- the fix released upstream in
+0.15.5). Every wheel, the sdist and every standalone binary carry it. `cargo
+audit` keys on the crate version, which the copy keeps at 0.15.1, so the advisory
+is passed over with `--ignore RUSTSEC-2026-0719` in
+`.github/workflows/advisories.yml`. Taking upstream 0.15.5 instead would pull a
+newer `hdf5-metno-sys` and so a bundled HDF5 2.3.0, left for a later minor.

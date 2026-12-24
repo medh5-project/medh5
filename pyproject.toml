@@ -165,6 +165,7 @@ include = [
   # `[patch.crates-io]` names, which maturin does not carry on its own.
   { path = "vendor/hdf5-metno-src/**/*", format = "sdist" },
   { path = "vendor/hdf5-metno-sys/**/*", format = "sdist" },
+  { path = "vendor/hdf5-metno/**/*", format = "sdist" },
   { path = "LICENSE", format = "sdist" },
   { path = "CHANGELOG.md", format = "sdist" },
   { path = "changes/*.md", format = "sdist" },
