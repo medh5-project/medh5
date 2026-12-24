@@ -15,7 +15,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ee2b2e91eb5db869ce567ad25f44ac14e1e3d1017d9866214b4314c108909860"
 dependencies = [
  "cfg-if",
- "getrandom 0.3.4",
  "getrandom 0.4.4",
  "once_cell",
  "serde",
@@ -604,9 +603,9 @@ dependencies = [
 
 [[package]]
 name = "libz-sys"
-version = "1.1.31"
+version = "1.1.33"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "ff20308ecabd635a2dc1dd5834a86c462cca20efba1d5d3ddab1f8aea3455cb2"
+checksum = "fee3f59f4321dab0c78d828942e7aa09d0bd8ad6e78a501977e6bf3d02938045"
 dependencies = [
  "cc",
  "libc",
@@ -651,7 +650,7 @@ dependencies = [
 
 [[package]]
 name = "medh5"
-version = "2.2.5"
+version = "2.2.6"
 dependencies = [
  "blake2",
  "digest",
@@ -678,7 +677,7 @@ dependencies = [
 
 [[package]]
 name = "medh5-cli"
-version = "2.2.5"
+version = "2.2.6"
 dependencies = [
  "clap",
  "indexmap",
@@ -689,7 +688,7 @@ dependencies = [
 
 [[package]]
 name = "medh5-python"
-version = "2.2.5"
+version = "2.2.6"
 dependencies = [
  "half",
  "indexmap",
@@ -704,7 +703,7 @@ dependencies = [
 
 [[package]]
 name = "medh5-sys"
-version = "2.2.5"
+version = "2.2.6"
 dependencies = [
  "cc",
  "hdf5-metno-sys",
@@ -1272,7 +1271,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd"
 dependencies = [
  "fastrand",
- "getrandom 0.3.4",
+ "getrandom 0.4.4",
  "once_cell",
  "rustix",
  "windows-sys 0.61.2",

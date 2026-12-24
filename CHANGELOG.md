@@ -6,6 +6,36 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
+## [2.2.6] — 2026-12-25
+
+**A patch release, with no format change.** One security fix, one fix to an
+extra, and a newer zlib: the documented API is unchanged, the format stays 1.2
+and the diagnostic code table keeps its codes, and every object 2.2.5 wrote,
+2.2.6 writes with the same digest. A crafted file whose enum datatype has too
+wide a base is refused, where opening it wrote past the end of a buffer on the
+stack; upgrade if you read files you did not write. `pip install
+"medh5[monai]"` installs a PyTorch that MONAI imports with.
+
+### Security
+
+- **A crafted file's enum datatype can no longer overflow the stack.** An enum
+  over an integer base wider than eight bytes wrote past the eight-byte buffer
+  that `hdf5-metno` read each member value into (RUSTSEC-2026-0719, CVSS 7.8);
+  the vendored copy of the crate now refuses such a base before reading it.
+- **The bundled zlib is 1.4, which fixes CVE-2026-85091.** No release was
+  affected: the flaw is in zlib's gzip file interface, which nothing medh5
+  compiles in calls. A scanner that goes by the version still reported every
+  wheel and binary, for the 1.3.2 they carried. At every level, 1.4 compressed
+  sample buffers to the bytes 1.3.2 did, and each reads what the other wrote.
+
+### Fixed
+
+- **`pip install "medh5[monai]"` installs a PyTorch that MONAI imports with.**
+  The extra now asks for PyTorch below 2.16. That release removed
+  `torch.jit.interface`, which MONAI 1.6.2, the newest, uses when it is
+  imported, so a fresh install failed at `import monai`. The `torch` extra
+  is unchanged: `medh5.torch` works with 2.16.
+
 ## [2.2.5] — 2026-10-31
 
 **A patch release, with no format change.** Two fixes: the documented API is
