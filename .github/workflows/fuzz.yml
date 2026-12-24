@@ -26,6 +26,7 @@ on:
       - crates/medh5/src/annotations/**
       - vendor/hdf5-metno-src/**
       - vendor/hdf5-metno-sys/**
+      - vendor/hdf5-metno/**
       - .github/workflows/fuzz.yml
 
 permissions:
