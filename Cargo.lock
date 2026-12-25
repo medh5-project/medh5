@@ -416,8 +416,6 @@ dependencies = [
 [[package]]
 name = "hdf5-metno"
 version = "0.15.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7aff3a4833f1adfd8644b045749c6f5b0fd789673f289ff835fe7196e5800bd2"
 dependencies = [
  "bitflags",
  "cfg-if",

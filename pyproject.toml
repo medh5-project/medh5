@@ -105,7 +105,10 @@ monai = [
   # Only needed for `medh5.monai`; the affine and metadata it builds are
   # computed without it, so the geometry is testable in a bare environment.
   "monai>=1.3",
-  "torch>=2.0",
+  # Below 2.16, which removed `torch.jit.interface`: MONAI's newest release,
+  # 1.6.2, uses it when imported, so `import monai` fails.  The `torch` extra
+  # needs no such cap.  Lift this once a MONAI release imports with 2.16.
+  "torch>=2.0,<2.16",
 ]
 # Empty since 2.2.0, which reads and writes NIfTI in the engine; kept so that
 # `medh5[nifti]` still installs.
@@ -162,6 +165,7 @@ include = [
   # `[patch.crates-io]` names, which maturin does not carry on its own.
   { path = "vendor/hdf5-metno-src/**/*", format = "sdist" },
   { path = "vendor/hdf5-metno-sys/**/*", format = "sdist" },
+  { path = "vendor/hdf5-metno/**/*", format = "sdist" },
   { path = "LICENSE", format = "sdist" },
   { path = "CHANGELOG.md", format = "sdist" },
   { path = "changes/*.md", format = "sdist" },

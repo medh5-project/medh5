@@ -1014,6 +1014,7 @@ class TestRepositoryGates:
         patches = (
             'hdf5-metno-src = { path = "../vendor/hdf5-metno-src" }',
             'hdf5-metno-sys = { path = "../vendor/hdf5-metno-sys" }',
+            'hdf5-metno = { path = "../vendor/hdf5-metno" }',
         )
         assert f"\n[patch.crates-io]\n{chr(10).join(patches)}\n" in fuzz
         root = (ROOT / "Cargo.toml").read_text(encoding="utf-8")
@@ -1036,6 +1037,7 @@ class TestRepositoryGates:
             "crates/medh5/src/annotations/**",
             "vendor/hdf5-metno-src/**",
             "vendor/hdf5-metno-sys/**",
+            "vendor/hdf5-metno/**",
             ".github/workflows/fuzz.yml",
         ):
             assert reader in paths, reader
