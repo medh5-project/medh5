@@ -29,6 +29,7 @@ flate2 = { version = "1.1", default-features = false, features = ["rust_backend"
 [patch.crates-io]
 hdf5-metno-src = { path = "../vendor/hdf5-metno-src" }
 hdf5-metno-sys = { path = "../vendor/hdf5-metno-sys" }
+hdf5-metno = { path = "../vendor/hdf5-metno" }
 
 [profile.release]
 debug = 1

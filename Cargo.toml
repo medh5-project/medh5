@@ -67,6 +67,8 @@ numpy = { version = "0.29.0", features = ["half"] }
 [patch.crates-io]
 hdf5-metno-src = { path = "vendor/hdf5-metno-src" }
 hdf5-metno-sys = { path = "vendor/hdf5-metno-sys" }
+# medh5: the enum-width fix in vendor/hdf5-metno (PATCHES.md, change 1).
+hdf5-metno = { path = "vendor/hdf5-metno" }
 
 [profile.release]
 lto = "thin"
