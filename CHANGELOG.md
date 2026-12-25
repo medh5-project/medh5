@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/).
 
 ## [Unreleased]
 
-## [2.2.6] — 2026-12-25
+## [2.2.6] — 2026-12-26
 
 **A patch release, with no format change.** One security fix, one fix to an
 extra, and a newer zlib: the documented API is unchanged, the format stays 1.2
