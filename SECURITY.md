@@ -128,7 +128,7 @@ is the library's own, which is what advisories and scanners name.
 | Library | Version | Built from | Used for |
 |---|---|---|---|
 | HDF5 | 2.2.0 | `hdf5-metno-src` 0.10.4, patched: `vendor/hdf5-metno-src` | the container |
-| zlib | 1.3.2 | `libz-sys` 1.1.31 | HDF5's deflate filter, C-Blosc2's zlib codec |
+| zlib | 1.4 | `libz-sys` 1.1.33 | HDF5's deflate filter, C-Blosc2's zlib codec |
 | C-Blosc2 | 3.3.5 | vendored: `crates/medh5-sys/vendor/c-blosc2` | the Blosc2 codecs |
 | LZ4 | 1.10.0 | `lz4-sys` 1.11.1+lz4-1.10.0 | C-Blosc2's LZ4 codecs |
 | Zstandard | 1.5.7 | `zstd-sys` 2.1.2+zstd.1.5.7 | C-Blosc2's Zstd codec, the Zstandard filter (32015) |
@@ -159,7 +159,7 @@ updated), update its row, then read every advisory against the new version.
 
 | Advisory | Library | Status | Reason |
 |---|---|---|---|
-| [CVE-2026-85091](#cve-2026-85091) | zlib 1.3.2 | not affected | the vulnerable code is not linked |
+| [CVE-2026-85091](#cve-2026-85091) | zlib 1.3.2, bundled through 2.2.5 | not affected | the vulnerable code is not linked; 2.2.6 bundles zlib 1.4, which fixes it |
 | [RUSTSEC-2026-0719](#rustsec-2026-0719) | `hdf5-metno` 0.15.1 | patched | fixed in the vendored copy |
 
 ### CVE-2026-85091
@@ -167,19 +167,21 @@ updated), update its row, then read every advisory against the new version.
 A heap overflow in zlib's gzip file interface (CWE-787). After a non-blocking
 `gzwrite()` stalls, `gz_vacate()` leaves stale buffer pointers, and a later
 `gzprintf()` or `gzvprintf()` writes past the input buffer. Published on
-2026-09-03 against zlib 1.3.1.2 through 1.3.2, so the bundled 1.3.2 is in
-range. No zlib release fixes it yet.
+2026-09-03 against zlib 1.3.1.2 through 1.3.2; RustSec lists it against
+`libz-sys` as RUSTSEC-2026-0544. medh5 2.0.0 through 2.2.5 bundle zlib 1.3.2,
+which is in range. From 2.2.6 the bundled zlib is 1.4 (`libz-sys` 1.1.33),
+which fixes it.
 
-**Not affected:** the vulnerable code is not present (VEX justification
-`vulnerable_code_not_present`). Nothing medh5 compiles in uses the gzip file
-interface. HDF5's deflate filter and C-Blosc2's zlib codec call
+**Those releases are not affected:** the vulnerable code is not present (VEX
+justification `vulnerable_code_not_present`). Nothing medh5 compiles in uses
+the gzip file interface. HDF5's deflate filter and C-Blosc2's zlib codec call
 `compress2`, `uncompress`, `deflate` and `inflate` on memory buffers.
 `libz-sys` compiles `gzwrite.c` into its static archive, but a linker takes an
 archive member only to resolve a reference, and nothing refers to one. `nm` on
 2.0.1's published Linux wheels, x86_64 and aarch64, finds zlib's `adler32`,
 `compress2`, `crc32`, `deflate`, `deflateInit_`, `inflate`, `inflateInit_` and
-`uncompress`, and no `gz*` symbol; so does a build of this `Cargo.lock`. From
-2.0.2 the release profile strips symbols, so repeat the check on a build with
+`uncompress`, and no `gz*` symbol. From 2.0.2 the release profile strips
+symbols, so repeat the check on a build with
 `CARGO_PROFILE_RELEASE_STRIP=none`.
 
 Nor will anything gain a reason to. From 2.2.0 the NIfTI converter is the
@@ -189,13 +191,15 @@ CI's `rust` job builds the native binary and the extension with their symbol
 tables and runs `nm` on both: it fails on any `gz*` symbol, and on finding no
 zlib symbol at all, which would mean it looked at nothing.
 
-A scanner that finds zlib 1.3.2 in the binary (its version string is there,
-for `deflateInit_` to check) or in a bill of materials built from `Cargo.lock`
-still reports it. [`vex/medh5.openvex.json`](vex/medh5.openvex.json) states
-this disposition in OpenVEX, which Trivy and Grype read with `--vex`.
+A scanner that finds zlib 1.3.2 in the binary of 2.2.5 or earlier (its version
+string is there, for `deflateInit_` to check) or in a bill of materials built
+from that release's `Cargo.lock` still reports it.
+[`vex/medh5.openvex.json`](vex/medh5.openvex.json) states this disposition for
+each of those releases in OpenVEX, which Trivy and Grype read with `--vex`.
 
-Once `libz-sys` ships a zlib that fixes it, bump the crate, and record the bump
-in the CHANGELOG.
+Against zlib 1.4 itself nothing applies: the unsafe reader its release notes
+still list (`contrib/iostream2`) is in `contrib/`, which `libz-sys` does not
+compile.
 
 ### RUSTSEC-2026-0719
 
@@ -208,7 +212,10 @@ datatype, so opening a file you did not write can trigger it.
 **Patched:** the workspace builds a copy of `hdf5-metno` 0.15.1 that checks the
 base width before reading any member and refuses a width other than 1, 2, 4 or 8
 bytes (`vendor/hdf5-metno`, PATCHES.md change 1 --- the fix released upstream in
-0.15.5). Every wheel, the sdist and every standalone binary carry it. `cargo
+0.15.5). Every wheel, the sdist and every standalone binary carry it. A build
+from crates.io compiles the published crate instead: `cargo install --locked
+medh5-cli` 2.2.6 locks 0.15.5, which has the fix, and a project that depends on
+the `medh5` crate needs 0.15.5 or later in its own `Cargo.lock`. `cargo
 audit` keys on the crate version, which the copy keeps at 0.15.1, so the advisory
 is passed over with `--ignore RUSTSEC-2026-0719` in
 `.github/workflows/advisories.yml`. Taking upstream 0.15.5 instead would pull a
