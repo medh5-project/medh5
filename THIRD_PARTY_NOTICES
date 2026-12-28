@@ -69,12 +69,12 @@ Rust crates (133)
   errno 0.3.15                                 MIT OR Apache-2.0                [15, 43]
   fancy-regex 0.19.2                           MIT                              [44]
   fastrand 2.5.0                               Apache-2.0 OR MIT                [14, 15]
-  flate2 1.1.11                                MIT OR Apache-2.0                [15, 45]
+  flate2 1.2.0                                 MIT OR Apache-2.0                [15, 45]
   fluent-uri 0.4.1                             MIT                              [46]
   foldhash 0.2.0                               Zlib                             [47]
   fraction 0.17.1                              MIT OR Apache-2.0                [15, 28]
   generic-array 0.14.7                         MIT                              [48]
-  getrandom 0.4.4                              MIT OR Apache-2.0                [49, 50]
+  getrandom 0.3.4                              MIT OR Apache-2.0                [49, 50]
   half 2.7.1                                   MIT OR Apache-2.0                [51, 52]
   hashbrown 0.17.2                             MIT OR Apache-2.0                [15, 53]
   hdf5-metno 0.15.1                            MIT OR Apache-2.0                [54]
@@ -114,10 +114,10 @@ Rust crates (133)
   outref 0.5.2                                 MIT                              [73]
   parking_lot 0.12.5                           MIT OR Apache-2.0                [15, 63]
   parking_lot_core 0.9.12                      MIT OR Apache-2.0                [15, 63]
-  pastey 0.2.3                                 MIT OR Apache-2.0                [14, 20]
+  pastey 0.2.4                                 MIT OR Apache-2.0                [14, 20]
   percent-encoding 2.3.2                       MIT OR Apache-2.0                [15, 74]
   proc-macro-crate 3.5.0                       MIT OR Apache-2.0                [13, 14]
-  proc-macro2 1.0.107                          MIT OR Apache-2.0                [14, 20]
+  proc-macro2 1.0.113                          MIT OR Apache-2.0                [14, 20]
   pyo3 0.29.3                                  MIT OR Apache-2.0                [75, 76]
   pyo3-ffi 0.29.3                              MIT OR Apache-2.0                [75, 76]
   pyo3-macros 0.29.3                           MIT OR Apache-2.0                [75, 76]
@@ -131,7 +131,7 @@ Rust crates (133)
   regex-automata 0.4.19                        MIT OR Apache-2.0                [15, 28]
   regex-syntax 0.8.12                          MIT OR Apache-2.0                [15, 28]
   rustc-hash 2.1.5                             Apache-2.0 OR MIT                [14, 20]
-  rustix 1.1.6                                 Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT [14, 15, 62, 78]
+  rustix 1.1.7                                 Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT [14, 15, 62, 78]
   scopeguard 1.2.0                             MIT OR Apache-2.0                [15, 79]
   serde 1.0.230                                MIT OR Apache-2.0                [14, 20]
   serde_core 1.0.230                           MIT OR Apache-2.0                [14, 20]
@@ -145,11 +145,11 @@ Rust crates (133)
   strum_macros 0.28.0                          MIT                              [84]
   subtle 2.6.1                                 BSD-3-Clause                     [85]
   syn 2.0.119                                  MIT OR Apache-2.0                [14, 20]
-  syn 3.0.10                                   MIT OR Apache-2.0                [14, 20]
+  syn 3.0.12                                   MIT OR Apache-2.0                [14, 20]
   tempfile 3.27.0                              MIT OR Apache-2.0                [15, 86]
   terminal_size 0.4.4                          MIT OR Apache-2.0                [23, 87]
-  thiserror 2.0.21                             MIT OR Apache-2.0                [14, 20]
-  thiserror-impl 2.0.21                        MIT OR Apache-2.0                [14, 20]
+  thiserror 2.0.27                             MIT OR Apache-2.0                [14, 20]
+  thiserror-impl 2.0.27                        MIT OR Apache-2.0                [14, 20]
   tinyvec 1.13.3                               Zlib OR Apache-2.0 OR MIT        [40, 88, 89]
   toml_datetime 1.1.3+spec-1.1.0               MIT OR Apache-2.0                [21, 22]
   toml_edit 0.25.22+spec-1.1.0                 MIT OR Apache-2.0                [21, 22]
@@ -809,14 +809,14 @@ limitations under the License.
 -------------------------------------------------------------------------------
 [14] adler2 2.0.1: LICENSE-MIT; allocator-api2 0.2.22: LICENSE-MIT; fastrand
     2.5.0: LICENSE-MIT; itoa 1.0.19: LICENSE-MIT; linux-raw-sys 0.12.1:
-    LICENSE-MIT; once_cell 1.21.4: LICENSE-MIT; pastey 0.2.3: LICENSE-MIT;
-    proc-macro-crate 3.5.0: LICENSE-MIT; proc-macro2 1.0.107: LICENSE-MIT;
+    LICENSE-MIT; once_cell 1.21.4: LICENSE-MIT; pastey 0.2.4: LICENSE-MIT;
+    proc-macro-crate 3.5.0: LICENSE-MIT; proc-macro2 1.0.113: LICENSE-MIT;
     quote 1.0.47: LICENSE-MIT; ref-cast 1.0.27: LICENSE-MIT; ref-cast-impl
-    1.0.27: LICENSE-MIT; rustc-hash 2.1.5: LICENSE-MIT; rustix 1.1.6:
+    1.0.27: LICENSE-MIT; rustc-hash 2.1.5: LICENSE-MIT; rustix 1.1.7:
     LICENSE-MIT; serde 1.0.230: LICENSE-MIT; serde_core 1.0.230: LICENSE-MIT;
     serde_derive 1.0.230: LICENSE-MIT; serde_json 1.0.157: LICENSE-MIT; syn
-    2.0.119: LICENSE-MIT; syn 3.0.10: LICENSE-MIT; thiserror 2.0.21:
-    LICENSE-MIT; thiserror-impl 2.0.21: LICENSE-MIT; unicode-ident 1.0.27:
+    2.0.119: LICENSE-MIT; syn 3.0.12: LICENSE-MIT; thiserror 2.0.27:
+    LICENSE-MIT; thiserror-impl 2.0.27: LICENSE-MIT; unicode-ident 1.0.27:
     LICENSE-MIT; zmij 1.0.23: LICENSE-MIT
 -------------------------------------------------------------------------------
 
@@ -847,7 +847,7 @@ DEALINGS IN THE SOFTWARE.
 -------------------------------------------------------------------------------
 [15] ahash 0.8.17: LICENSE-APACHE; bitflags 2.13.2: LICENSE-APACHE; cfg-if
     1.0.5: LICENSE-APACHE; equivalent 1.0.3: LICENSE-APACHE; errno 0.3.15:
-    LICENSE-APACHE; fastrand 2.5.0: LICENSE-APACHE; flate2 1.1.11:
+    LICENSE-APACHE; fastrand 2.5.0: LICENSE-APACHE; flate2 1.2.0:
     LICENSE-APACHE; fraction 0.17.1: LICENSE-APACHE; hashbrown 0.17.2:
     LICENSE-APACHE; heck 0.5.0: LICENSE-APACHE; indexmap 2.15.0:
     LICENSE-APACHE; libz-sys 1.1.33: LICENSE-APACHE; linux-raw-sys 0.12.1:
@@ -860,7 +860,7 @@ DEALINGS IN THE SOFTWARE.
     parking_lot_core 0.9.12: LICENSE-APACHE; percent-encoding 2.3.2:
     LICENSE-APACHE; rawpointer 0.2.1: LICENSE-APACHE; regex 1.13.2:
     LICENSE-APACHE; regex-automata 0.4.19: LICENSE-APACHE; regex-syntax 0.8.12:
-    LICENSE-APACHE; rustix 1.1.6: LICENSE-APACHE; scopeguard 1.2.0:
+    LICENSE-APACHE; rustix 1.1.7: LICENSE-APACHE; scopeguard 1.2.0:
     LICENSE-APACHE; smallvec 1.16.7: LICENSE-APACHE; tempfile 3.27.0:
     LICENSE-APACHE; unicode-normalization 0.1.26: LICENSE-APACHE
 -------------------------------------------------------------------------------
@@ -1162,13 +1162,13 @@ For more information, please refer to <http://unlicense.org/>
 
 -------------------------------------------------------------------------------
 [20] allocator-api2 0.2.22: LICENSE-APACHE; itoa 1.0.19: LICENSE-APACHE; libc
-    0.2.192: LICENSE-APACHE; pastey 0.2.3: LICENSE-APACHE; proc-macro2 1.0.107:
+    0.2.192: LICENSE-APACHE; pastey 0.2.4: LICENSE-APACHE; proc-macro2 1.0.113:
     LICENSE-APACHE; quote 1.0.47: LICENSE-APACHE; ref-cast 1.0.27:
     LICENSE-APACHE; ref-cast-impl 1.0.27: LICENSE-APACHE; rustc-hash 2.1.5:
     LICENSE-APACHE; serde 1.0.230: LICENSE-APACHE; serde_core 1.0.230:
     LICENSE-APACHE; serde_derive 1.0.230: LICENSE-APACHE; serde_json 1.0.157:
-    LICENSE-APACHE; syn 2.0.119: LICENSE-APACHE; syn 3.0.10: LICENSE-APACHE;
-    thiserror 2.0.21: LICENSE-APACHE; thiserror-impl 2.0.21: LICENSE-APACHE;
+    LICENSE-APACHE; syn 2.0.119: LICENSE-APACHE; syn 3.0.12: LICENSE-APACHE;
+    thiserror 2.0.27: LICENSE-APACHE; thiserror-impl 2.0.27: LICENSE-APACHE;
     unicode-ident 1.0.27: LICENSE-APACHE; utf8parse 0.2.2: LICENSE-APACHE
 -------------------------------------------------------------------------------
 
@@ -3110,7 +3110,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
 THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-[45] flate2 1.1.11: LICENSE-MIT
+[45] flate2 1.2.0: LICENSE-MIT
 -------------------------------------------------------------------------------
 
 Copyright (c) 2014-2026 Alex Crichton
@@ -3216,7 +3216,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 -------------------------------------------------------------------------------
-[49] getrandom 0.4.4: LICENSE-APACHE
+[49] getrandom 0.3.4: LICENSE-APACHE
 -------------------------------------------------------------------------------
 
                               Apache License
@@ -3422,10 +3422,10 @@ See the License for the specific language governing permissions and
 limitations under the License.
 
 -------------------------------------------------------------------------------
-[50] getrandom 0.4.4: LICENSE-MIT
+[50] getrandom 0.3.4: LICENSE-MIT
 -------------------------------------------------------------------------------
 
-Copyright (c) 2018-2026 The rust-random Project Developers
+Copyright (c) 2018-2025 The rust-random Project Developers
 Copyright (c) 2014 The Rust Project Developers
 
 Permission is hereby granted, free of charge, to any
@@ -3925,7 +3925,7 @@ at your option.
 
 -------------------------------------------------------------------------------
 [62] linux-raw-sys 0.12.1: LICENSE-Apache-2.0_WITH_LLVM-exception; rustix
-    1.1.6: LICENSE-Apache-2.0_WITH_LLVM-exception
+    1.1.7: LICENSE-Apache-2.0_WITH_LLVM-exception
 -------------------------------------------------------------------------------
 
                                  Apache License
@@ -5096,7 +5096,7 @@ IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
 
 -------------------------------------------------------------------------------
-[78] rustix 1.1.6: COPYRIGHT
+[78] rustix 1.1.7: COPYRIGHT
 -------------------------------------------------------------------------------
 
 Short version for non-lawyers:
